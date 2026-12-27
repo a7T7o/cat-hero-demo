@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 372" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="hallGlow" cx="19%" cy="38%" r="30%">
+      <stop offset="0" stop-color="#f0a44b" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#f0a44b" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#f0a44b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hallCool" cx="74%" cy="52%" r="48%">
+      <stop offset="0" stop-color="#2f7c80" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#2f7c80" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hallFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#215358"/>
+      <stop offset="1" stop-color="#0d2629"/>
+    </linearGradient>
+    <linearGradient id="hallBeam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bfe9e0" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#bfe9e0" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="372" fill="#0e2a2e"/>
+  <rect width="1280" height="372" fill="url(#hallCool)"/>
+  <g stroke="#1d4b50" stroke-width="1.5" opacity=".7" fill="none">
+    <path d="M0 60h1280M0 122h1280M0 184h1280M0 246h1280"/>
+    <path d="M90 0v246M230 0v246M370 0v246M510 0v246M650 0v246M790 0v246M930 0v246M1070 0v246M1210 0v246" opacity=".45"/>
+  </g>
+  <g transform="translate(1010,18)" opacity=".9">
+    <rect x="0" y="0" width="86" height="150" rx="40" fill="#0a2124" stroke="#2a6266" stroke-width="4"/>
+    <path d="M43 6v138M6 48h74M6 92h74" stroke="#2a6266" stroke-width="3"/>
+    <rect x="116" y="0" width="86" height="150" rx="40" fill="#0a2124" stroke="#2a6266" stroke-width="4"/>
+    <path d="M159 6v138M122 48h74M122 92h74" stroke="#2a6266" stroke-width="3"/>
+  </g>
+  <path d="M1010 150 L1100 150 L700 372 L330 372 Z" fill="url(#hallBeam)" opacity=".85"/>
+  <path d="M1136 150 L1226 150 L980 372 L700 372 Z" fill="url(#hallBeam)" opacity=".6"/>
+  <g transform="translate(226,150)">
+    <circle r="118" fill="#0a2124" stroke="#2a6266" stroke-width="10"/>
+    <circle r="96" fill="#123438"/>
+    <circle r="96" fill="url(#hallGlow)"/>
+    <g class="hall-flame">
+      <path d="M-34 62 C-48 24 -24 -8 0 -42 C20 -10 46 18 36 58 C22 80 -18 82 -34 62 Z" fill="#d9792b" opacity=".92"/>
+      <path d="M-18 60 C-28 34 -12 10 0 -12 C12 12 26 32 18 58 C8 72 -8 72 -18 60 Z" fill="#f0a44b"/>
+      <path d="M-6 58 C-12 42 -4 28 2 16 C8 30 12 44 8 56 C4 64 -2 64 -6 58 Z" fill="#fff3d6"/>
+    </g>
+    <g stroke="#2a6266" stroke-width="5" fill="none">
+      <path d="M-118 0h-12M118 0h12M0 -118v-10M0 118v10M83 -83l9 -9M-83 83l-9 9M83 83l9 9M-83 -83l-9 -9"/>
+    </g>
+  </g>
+  <ellipse cx="600" cy="330" rx="640" ry="112" fill="url(#hallFloor)" opacity=".92"/>
+  <ellipse cx="600" cy="322" rx="540" ry="76" fill="#2a6266" opacity=".35"/>
+  <ellipse cx="600" cy="322" rx="540" ry="76" fill="none" stroke="#f0a44b" stroke-opacity=".22" stroke-width="2"/>
+  <g stroke="#f0a44b" stroke-opacity=".16" fill="none">
+    <ellipse cx="220" cy="318" rx="96" ry="20"/>
+    <ellipse cx="392" cy="300" rx="96" ry="20"/>
+    <ellipse cx="562" cy="322" rx="96" ry="20"/>
+  </g>
+  <g transform="translate(960,330)" opacity=".85">
+    <ellipse rx="110" ry="20" fill="#082024"/>
+    <g stroke="#6f8a90" stroke-width="5" fill="none" opacity=".75">
+      <circle r="64"/>
+      <path d="M-64 0h-12M64 0h12M0 -64v-10M0 64v10M45 -45l9 -9M-45 45l-9 9M45 45l9 9M-45 -45l-9 -9"/>
+    </g>
+    <circle r="40" fill="#123a3f" stroke="#6f8a90" stroke-width="4"/>
+    <circle r="12" fill="#6f8a90"/>
+  </g>
+</svg>

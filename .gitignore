@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+.env*
+/*.log
+npm-debug.log*
+playwright-report/
+test-results/
+.DS_Store
+evidence/deployment/

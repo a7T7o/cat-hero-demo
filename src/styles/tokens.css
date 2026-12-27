@@ -1,0 +1,24 @@
+:root {
+  --paper:#f6efe2; --ink:#22303c; --orange:#d9792b; --black:#3b3f4a; --white:#4b7fb5;
+  --boss:#55616b; --fire:#cf5b32; --wind:#3c8c7a; --water:#3d6fb3; --danger:#a23b3b;
+  --ok:#2f6f55; --board:#173f43; --line:#d4cbb9; --muted:#596573;
+  /* 派生色（由基底混合，不引入第四色系） */
+  --paper-deep:#e9dcc4; --board-deep:#0f2c30; --board-glow:#2a6266; --ember:#f0a44b;
+  --ash:#8fa2a8; --gold-line:#c9953f;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: calc(env(safe-area-inset-left, 0px) + 14px);
+  --safe-r: calc(env(safe-area-inset-right, 0px) + 14px);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  color:var(--ink); background:var(--paper); font-synthesis:none;
+  -webkit-font-smoothing:antialiased;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; height:100%; }
+body { background:#0e2a2e; overflow:hidden; }
+button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+button:disabled { cursor:not-allowed; }
+button svg { flex:none; }
+:focus-visible { outline:3px solid var(--gold-line); outline-offset:3px; }
+h1,h2,h3,h4,p { margin:0; }
+#app { height:100vh; height:100dvh; width:100%; overflow:hidden; container:game / size; }
+.app-root.is-reduced *, .app-root.is-reduced *::before, .app-root.is-reduced *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }

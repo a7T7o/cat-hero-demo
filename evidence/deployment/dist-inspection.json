@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-27T01:11:55.810Z",
+  "level": "L2",
+  "scope": "本地静态构建检查，不代表线上或版权终验",
+  "files": [
+    {
+      "path": "assets/index-5O-fVS3h.css",
+      "bytes": 146913,
+      "sha256": "04762c014ffbe991e02da4572d075f89353a994c7ca791844404f63663107de4"
+    },
+    {
+      "path": "assets/index-Bxr6PnF6.js",
+      "bytes": 152973,
+      "sha256": "ecaa75a2778d929e36049fc5c6dbf6de665060c84bc2013d4deda10c9b69e5b8"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 512,
+      "sha256": "b351deeca4e0e2d8240e777fcf1fb92b5074d8a6947076295ff84525c2f4e90d"
+    },
+    {
+      "path": "index.html",
+      "bytes": 719,
+      "sha256": "3b475d19059c576a3f196b47d7675e1fa35f0ebdebcc777dcdabba0875116f1f"
+    }
+  ],
+  "totalBytes": 301117,
+  "distManifestSha256": "31a8314c78e2e0b302e59674dbc4d7bad6b3f0debe311adf2f9b7c2282d0ef4c",
+  "errors": []
+}

@@ -1,0 +1,503 @@
+/* ============================================================
+   响应式：手机 ≤767 / 平板 768–1099 / 窄桌面 1100–1279 / 桌面 ≥1280
+   ============================================================ */
+
+/* ---------- 平板与中宽桌面：前庭 ---------- */
+@container game (min-width: 768px) and (max-width: 1099px) {
+  .fc-head { left:26px; top:18px; }
+  .fc-title { font-size:34px; }
+  .fc-cats { top:auto; bottom:376px; gap:20px; padding-right:0; }
+  .forecourt.has-return .fc-cats { bottom:424px; }
+  .fc-cat-art { width:104px; height:120px; }
+  .fc-cat--orange .fc-cat-art { width:116px; height:132px; }
+  .fc-cat-plate { width:184px; }
+  .fc-cat-inst { font-size:10.5px; }
+  .fc-deck { top:auto; bottom:118px; }
+  .handrow { overflow-x:auto; overflow-y:hidden; justify-content:flex-start; padding:28px 16px 8px; top:0; bottom:0; }
+  .handrow::-webkit-scrollbar { height:6px; }
+  .handrow::-webkit-scrollbar-thumb { background:rgba(246,239,226,.28); border-radius:3px; }
+  .floatnum--boss { left:auto; right:85px; bottom:200px; transform:translateX(50%); }
+  .floatnum--white { left:100px; } .floatnum--black { left:280px; } .floatnum--orange { left:450px; }
+  .tip--1 { left:auto; right:20px; } .tip--2 { left:24px; top:470px; } .tip--3 { left:auto; right:16px; top:470px; }
+}
+
+/* ---------- 牌扇：768–1279 用居中收缩的弹性排列，避免固定 left 把末张推出屏幕 ---------- */
+@container game (min-width: 768px) and (max-width: 1279px) {
+  .fc-fan { width:calc(100% - 24px); max-width:1120px; height:176px; display:flex; justify-content:center; align-items:flex-end; gap:clamp(2px, 0.8vw, 24px); padding:0; margin-top:4px; }
+  .fc-fan .cardstack { position:relative; left:auto !important; bottom:auto; flex:none; }
+  .fc-card { width:92px; height:140px; }
+  .fc-card .card-ill { height:42px; } .fc-card .card-ill .icon { width:34px; height:34px; }
+  .fc-card .card-name { font-size:11.5px; } .fc-card .card-text { font-size:9.2px; line-height:1.25; }
+  .fc-card .card-cost { left:5px; top:5px; width:25px; height:25px; font-size:14px; }
+  .fc-card .card-type { height:21px; padding:0 5px 0 33px; font-size:9px; }
+  .fc-card .card-key { right:5px; top:27px; font-size:11.5px; padding:1px 4px; }
+  .fc-card .card-corner { right:5px; bottom:4px; font-size:9px; }
+  .fc-fan .cardstack .card-count { min-width:24px; height:22px; font-size:11px; }
+}
+@container game (min-width: 1000px) and (max-width: 1279px) {
+  .fc-fan { gap:clamp(2px, 1.6vw, 34px); }
+  .fc-card { width:108px; height:156px; }
+  .fc-card .card-ill { height:46px; } .fc-card .card-ill .icon { width:37px; height:37px; }
+  .fc-card .card-name { font-size:13px; } .fc-card .card-text { font-size:10.4px; line-height:1.3; }
+  .fc-card .card-cost { left:6px; top:6px; width:28px; height:28px; font-size:16px; }
+  .fc-card .card-type { height:23px; padding:0 6px 0 37px; font-size:9.5px; }
+  .fc-card .card-key { right:6px; top:30px; font-size:12.5px; }
+  .fc-card .card-corner { right:6px; bottom:5px; font-size:10px; }
+}
+
+/* ---------- 平板与中宽桌面：战场右簇改为贴右，768–1099 收进右列 ---------- */
+@container game (min-width: 768px) and (max-width: 1099px) {
+  .topbar { gap:6px; padding:0 10px; }
+  .tb-l { gap:6px; }
+  .tb-brand { font-size:12px; letter-spacing:.3px; }
+  .tb-r .ib-label { display:none; }
+  .topbar .boss-hpwrap { width:206px; margin-left:0; }
+  .topbar .boss-hp-name { font-size:11.5px; }
+  .topbar .boss-elem { font-size:9px; }
+  .topbar .boss-hp-num { font-size:13px; }
+  .topbar .boss-hp-pct { display:none; }
+  .roundplate { padding:4px 10px; gap:7px; font-size:12px; }
+  .roundplate b { font-size:14px; }
+  .right-cluster { position:static; width:auto; height:auto; }
+  .cat--white { left:40px; } .cat--black { left:220px; } .cat--orange { left:390px; }
+  .hall[data-device="desktop"][data-stage-mode="tablet"] .right-cluster .intent { left:auto; right:10px; top:6px; width:252px; padding:5px 8px 5px 7px; gap:7px; }
+  .right-cluster .intent-ic { width:32px; height:32px; }
+  .right-cluster .intent-ic .icon { width:24px; height:24px; }
+  .right-cluster .intent-l1 { font-size:12px; } .right-cluster .intent-l2 { font-size:10.5px; }
+  .right-cluster .intent-num { font-size:24px; }
+  .right-cluster .intent--heavy .intent-num { font-size:26px; }
+  .right-cluster .intent--charge .intent-num { font-size:16px; }
+  .right-cluster .intent-next { font-size:9.8px; margin-top:3px; padding-top:2px; }
+  .right-cluster .boss-status { left:auto; right:10px; bottom:224px; top:auto; width:206px; }
+  .right-cluster .boss-status .elem-hint { font-size:9.5px; padding:2px 6px; }
+  .right-cluster .boss-status .btag { font-size:9.5px; padding:2px 5px; }
+  .right-cluster .boss { left:auto; right:14px; top:200px; width:142px; height:160px; }
+  .right-cluster .boss-art { width:142px; height:160px; top:6px; }
+  .right-cluster .boss-eye { left:59px; top:46px; width:24px; height:24px; }
+  .right-cluster .boss-base { left:6px; bottom:-8px; width:130px; height:30px; }
+  .right-cluster .boss.is-burning::after { left:14px; top:4px; width:112px; height:140px; }
+  .pv--boss { left:auto; right:216px; bottom:auto; top:66px; min-width:0; max-width:230px; }
+  .pv-row { white-space:normal; }
+}
+
+/* ---------- 桌面 ≥1100：有返回摘要时牌扇不顶到猫名牌；矮桌面收紧页头 ---------- */
+@container game (min-width: 1100px) {
+  .forecourt.has-return .fc-deck { bottom:138px; }
+  /* 桌面选伤害牌：预览改为左上角紧凑横条，不再压住加宽后的鼠王血条/意图/立绘 */
+  .pv--boss { left:24px; right:auto; top:40px; bottom:auto; min-width:0; max-width:min(620px, calc(var(--sw, 1280px) - 486px)); padding:6px 14px 7px; display:flex; flex-wrap:wrap; align-items:center; column-gap:12px; row-gap:0; text-align:left; }
+  .pv--boss .pv-big { font-size:30px; }
+  .pv--boss .pv-row { margin-top:0; white-space:normal; }
+  .pv--boss .pv-after { margin-top:1px; }
+  .pv--boss .pv-hint { display:none; }
+  .pv--boss .pv-tags { margin-top:1px; justify-content:flex-start; }
+}
+@container game (min-width: 1100px) and (max-height: 760px) {
+  .fc-head { top:16px; }
+  .fc-title { font-size:38px; }
+  .fc-sub { margin-top:6px; font-size:14px; }
+  .fc-lore { margin-top:6px; font-size:12.5px; }
+}
+
+/* ---------- 手机 ≤767 ---------- */
+@container game (width < 768px) and (orientation: portrait) {
+  .fc-kicker { display:none; }
+  /* 竖屏前庭由内容撑开；矮窗可纵向滚，牌排独立横滚。 */
+  .forecourt { display:flex; flex-direction:column; gap:10px; padding:14px 12px calc(6px + var(--safe-b)); overflow:hidden auto; }
+  .fc-head { position:relative; left:auto; top:auto; right:auto; margin:0 52px 0 6px; flex:none; }
+  .fc-title { font-size:27px; }
+  .fc-sub { font-size:12.5px; margin-top:5px; }
+  .fc-lore { font-size:11px; margin-top:4px; }
+  .fc-topright { right:10px; top:12px; flex-direction:column; gap:6px; }
+  .tbtn { width:44px; height:44px; min-height:44px; padding:0; justify-content:center; font-size:0; }
+  .tbtn .icon { width:21px; height:21px; }
+  .fc-cats { position:relative; inset:auto; flex:1 0 auto; align-items:center; gap:0; padding:5px 0; justify-content:center; }
+  .fc-cat { width:min(118px, 33.33%); min-width:0; }
+  .fc-cat-art { width:min(88px,100%); height:100px; }
+  .fc-cat--orange .fc-cat-art { width:96px; height:108px; }
+  .fc-cat-role { top:-4px; right:6px; font-size:10px; padding:1px 7px; }
+  .fc-cat-pad { width:100px; height:22px; bottom:52px; }
+  .fc-cat-plate { width:min(112px,100%); padding:5px 4px 6px; border-radius:10px; }
+  .fc-cat-plate strong { font-size:12.5px; }
+  .fc-cat-inst { font-size:10px; white-space:normal; line-height:1.25; text-align:center; height:26px; display:flex; align-items:center; }
+  .fc-cat-hp { font-size:11px; }
+  .fc-deck,.forecourt.has-return .fc-deck { position:relative; inset:auto; flex:none; }
+  .fc-deck-title { font-size:15px; align-self:flex-start; margin-left:6px; }
+  .fc-deck-sub { font-size:11px; align-self:flex-start; margin-left:6px; }
+  .fc-fan { width:100%; max-width:none; height:190px; display:flex; align-items:flex-end; gap:10px; padding:0 8px 8px; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; touch-action:pan-x; scroll-snap-type:x proximity; justify-content:flex-start; margin-top:4px; }
+  .fc-fan .cardstack { position:relative; left:auto !important; bottom:auto; scroll-snap-align:center; flex:none; }
+  .fc-fan .cardstack:nth-child(1), .fc-fan .cardstack:nth-child(2), .fc-fan .cardstack:nth-child(3), .fc-fan .cardstack:nth-child(4), .fc-fan .cardstack:nth-child(5), .fc-fan .cardstack:nth-child(6), .fc-fan .cardstack:nth-child(7) { left:auto; }
+  .fc-card { width:104px; height:152px; --fc-rot:0deg !important; --fc-y:0px !important; transform:none; }
+  .fc-card .card-ill { height:46px; } .fc-card .card-ill .icon { width:36px; height:36px; }
+  .fc-card .card-name { font-size:13px; } .fc-card .card-text { font-size:10.5px; }
+  .fc-return { font-size:11px; margin:0 0 6px; max-width:100%; white-space:normal; text-align:center; }
+  .fc-start { position:relative; inset:auto; transform:none; flex:none; align-self:center; width:min(100%, 440px); }
+  .btn-start { width:100%; height:58px; justify-content:center; font-size:18px; }
+  .fc-start-hint { font-size:11px; text-align:center; }
+  .fc-foot { position:relative; inset:auto; flex:none; font-size:10px; overflow-wrap:anywhere; }
+
+  /* 转场 */
+  .trans-a { font-size:28px; letter-spacing:5px; }
+  .trans-cats { left:6%; bottom:22%; gap:8px; }
+  .tcat { width:84px; height:96px; } .tcat--orange { width:94px; height:106px; } .tcat--black { width:80px; height:90px; } .tcat--white { width:74px; height:84px; }
+  .trans-boss { right:8%; bottom:20%; width:124px; height:140px; }
+  .trans-skip { right:12px; bottom:calc(12px + var(--safe-b)); }
+
+  /* 结算（手机） */
+  .resultwrap { padding:0; }
+  .resultwrap { align-items:center; justify-content:center; padding:12px; }
+  .resultwrap .result-card { width:min(430px,100%); max-height:calc(100% - 12px); overflow-y:auto; border-radius:22px; border-bottom:1.5px solid rgba(255,210,122,.46); padding:12px 14px calc(12px + var(--safe-b)); animation:sheetup .3s cubic-bezier(.2,.9,.3,1) both; }
+  .r-ribbon b { font-size:10px; letter-spacing:2px; }
+  .r-top { gap:10px; margin-top:5px; }
+  .result-card .r-badge { width:46px; height:46px; border-radius:14px; } .r-badge .icon { width:26px; height:26px; } .r-badge-ring { inset:-5px; border-radius:18px; }
+  .result-card .r-top h2 { font-size:30px; letter-spacing:2px; }
+  .r-eyebrow { font-size:10px; letter-spacing:1.1px; }
+  .r-sub { font-size:12px; margin-top:3px; }
+  .r-seal { width:40px; height:40px; font-size:20px; border-radius:11px; }
+  .r-mid { gap:7px; margin-top:10px; flex-wrap:wrap; }
+  .r-box { padding:6px 8px 7px; border-radius:11px; flex:1 1 42%; }
+  .r-k { font-size:10px; gap:4px; }
+  .r-v { font-size:19px; }
+  .r-v small { font-size:9.5px; }
+  .r-label { margin-top:8px; font-size:9.5px; letter-spacing:1.6px; }
+  .r-cats { gap:6px; margin-top:4px; }
+  .r-cat { gap:4px; padding:5px 5px; border-radius:11px; }
+  .r-cat > .icon { width:23px; height:27px; }
+  .r-cat-info { gap:3px; }
+  .r-cat-name { font-size:11px; }
+  .r-cat-hp { font-size:10.5px; }
+  .r-hpbar { height:5px; }
+  .r-stats { font-size:11px; line-height:1.5; padding:5px 8px; margin-top:7px; gap:5px; }
+  .r-stats > .icon { width:13px; height:13px; }
+  .r-tags { margin-top:6px; gap:4px; }
+  .r-tag { font-size:10px; padding:2px 7px; }
+  .r-quote { font-size:13px; line-height:1.45; margin-top:8px; padding:6px 9px; gap:3px; }
+  .r-quote-mark { font-size:18px; }
+  .r-foot { gap:8px; margin-top:9px; }
+  .r-foot .btn { flex:1; height:46px; min-height:46px; padding:0 8px; font-size:14px; border-radius:14px; }
+  .r-foot .r-again.btn--main { min-width:0; }
+  .r-small { font-size:10px; text-align:center; margin-top:5px; }
+  .result-stage-cats { left:6%; bottom:60%; gap:8px; }
+  .result-stage-cat { width:64px; height:72px; }
+  .result-stage-boss { right:8%; bottom:60%; width:92px; height:104px; }
+  .result-stage-fire { left:8%; top:8%; width:70px; height:70px; }
+  .result-scene.is-win .result-stage-fire { width:84px; height:84px; left:6%; top:10%; }
+
+  /* 规则/覆盖层面板宽度 */
+  .w-rules, .w-set, .w-pile, .w-exit, .w-inspect { width:100%; }
+  .rules-grid { flex-direction:column; }
+  .rules-figcol { flex:none; height:180px; }
+  .insp .bigart { width:84px; height:96px; } .insp .bigart .icon { width:70px; height:80px; }
+  .insp .more { font-size:12px; }
+  .pilecols { flex-direction:column; gap:10px; }
+
+  /* 手机战场：名牌不互叠；意图/鼠王留出纵向间隔；预览浮层固定在行动栏上方，不挡意图和鼠王 */
+  .m-arena .cat-plate { bottom:-56px; width:100px; gap:1px; }
+  .m-arena .cat-hpbar { width:auto; height:7px; }
+  .m-arena .intent { top:8px; }
+  .m-arena .boss { top:82px; }
+  .m-arena .pv--boss { position:fixed; left:8px; right:8px; bottom:calc(84px + var(--safe-b)); top:auto; transform:none; width:auto; min-width:0; max-width:none; z-index:35; padding:6px 12px 7px; display:flex; flex-wrap:wrap; align-items:center; column-gap:10px; row-gap:1px; text-align:left; }
+  .m-arena .pv--boss .pv-big { font-size:24px; }
+  .m-arena .pv--boss .pv-big small { font-size:10px; }
+  .m-arena .pv--boss .pv-row { margin-top:0; font-size:11px; white-space:normal; flex:1 1 120px; }
+  .m-arena .pv--boss .pv-after { margin-top:0; font-size:11px; }
+  .m-arena .pv--boss .pv-hint { display:none; }
+  .m-arena .pv--boss .pv-tags { margin-top:0; }
+}
+
+/* ---------- 普通/矮竖屏手机（高度 ≤840）：三猫用紧凑站位，避免与右侧鼠王横向相碰 ---------- */
+@container game (width < 768px) and (height <= 840px) and (orientation: portrait) {
+  .m-arena .cat { width:86px; height:100px; bottom:86px; }
+  .m-arena .cat--white { left:4px; } .m-arena .cat--black { left:91px; bottom:94px; } .m-arena .cat--orange { left:178px; }
+  .m-arena .cat-pad { width:88px; height:20px; }
+  .m-arena .cat-plate { bottom:-54px; width:86px; gap:1px; }
+  .m-arena .cat-name { font-size:10px; gap:2px; }
+  .m-arena .cat-role { font-size:8px; padding:0 3px; }
+  .m-arena .cat-passive { font-size:8.6px; }
+  .m-arena .cat-hpbar { height:6px; }
+  .m-arena .cat-hptxt { font-size:8.8px; }
+  .m-arena .cat-aim { top:-21px; font-size:9px; padding:2px 5px; }
+  .m-arena .boss { top:98px; }
+}
+
+/* ---------- 窄手机 ≤380：标题单行；三猫与鼠王缩到互不相碰 ---------- */
+@container game (width <= 380px) and (orientation: portrait) {
+  .fc-title { font-size:22px; line-height:1.1; letter-spacing:0; }
+  .fc-sub { font-size:11.5px; margin-top:4px; }
+  .fc-lore { font-size:10.5px; margin-top:3px; }
+  .fc-topright { top:10px; }
+  .m-arena .cat { width:78px; height:92px; bottom:88px; }
+  .m-arena .cat--white { left:4px; } .m-arena .cat--black { left:84px; bottom:96px; } .m-arena .cat--orange { left:164px; }
+  .m-arena .cat-pad { width:78px; height:18px; bottom:-4px; }
+  .m-arena .cat-plate { bottom:-52px; width:78px; gap:1px; }
+  .m-arena .cat-name { font-size:9.4px; }
+  .m-arena .cat-role { font-size:7.4px; padding:0 2px; }
+  .m-arena .cat-passive { font-size:7.6px; }
+  .m-arena .cat-hpbar { height:5.5px; }
+  .m-arena .cat-hptxt { font-size:7.8px; }
+  .m-arena .cat-aim { top:-20px; font-size:8.5px; padding:1px 4px; }
+  .m-arena .boss { right:2px; top:104px; width:104px; height:116px; }
+  .m-arena .boss-art { width:104px; height:110px; top:8px; }
+  .m-arena .boss-eye { left:48px; top:44px; width:20px; height:20px; }
+  .m-arena .boss-base { left:6px; bottom:0; width:92px; height:20px; }
+  .m-arena .boss.is-burning::after { left:10px; top:4px; width:84px; height:104px; }
+}
+
+/* ---------- 矮屏手机（≤700 高）：压缩顶栏以下的高度，保证行动按钮完整在屏内 ---------- */
+@container game (width < 768px) and (height <= 700px) and (orientation: portrait) {
+  .m-arena { min-height:0; }
+  .m-strip { height:40px; }
+  .m-strip .pile { min-height:34px; padding:3px 7px; }
+  .m-hand { height:160px; }
+  .m-hand .handnote { top:3px; }
+  .m-handscroll { padding:24px 12px 6px; }
+  .m-handscroll .hand-card { width:94px; height:130px; }
+  .m-screen .m-head .boss-hpwrap { margin-bottom:4px; padding:3px 8px 4px; }
+  .m-action { height:58px; }
+  .m-action .btn { height:44px; min-height:44px; font-size:12px; }
+  .m-action .btn--cancel, .m-action .btn--inspect { height:40px; min-height:40px; }
+  .m-safe { height:6px; }
+  /* 有上一局摘要时：把牌扇抬高并缩 16px、摘要胶囊压紧，给三猫与开始按钮都留出空隙（360×640 / 375×667 实测 0 重叠） */
+  .forecourt.has-return .fc-deck { bottom:164px; }
+  .forecourt.has-return .fc-fan { height:150px; }
+  .forecourt.has-return .fc-return { font-size:10.2px; line-height:1.25; padding:1px 10px; margin-bottom:2px; }
+  .fc-fan { height:166px; }
+  .fc-card { width:98px; height:138px; }
+  .fc-card .card-type { height:21px; font-size:9.5px; padding-left:34px; }
+  .fc-card .card-ill { height:40px; } .fc-card .card-ill .icon { width:32px; height:32px; }
+  .fc-card .card-name { font-size:12.5px; }
+  .fc-card .card-text { font-size:10px; line-height:1.25; }
+}
+
+/* 现行战斗见 arena.css；下文保留旧战场样式，仅前庭、转场、结算和弹层规则仍使用。 */
+
+/* ---------- 高桌面/竖屏平板（≥768 宽且 ≥800 高）：由 stage-scale 等比铺满，不再固定 400/210 留空带 ---------- */
+@container game (min-width: 768px) and (min-height: 800px) {
+  .hall[data-device="desktop"] .stage-scale { /* 倍率由 JS 计算，见 app.ts applyStageScale */ }
+}
+
+/* ============================================================
+   第三轮版面：竖屏/大窗战场铺满（stage-scale）+ 平板比例锚点
+   ============================================================ */
+.hall[data-device="desktop"] .cat--white { left: calc(24px + (var(--sw, 1280px) - 960px) * 0.325); }
+.hall[data-device="desktop"] .cat--black { left: calc(188px + (var(--sw, 1280px) - 960px) * 0.40625); }
+.hall[data-device="desktop"] .cat--orange { left: calc(352px + (var(--sw, 1280px) - 960px) * 0.41875); }
+.hall[data-device="desktop"] .floatnum--white { left: calc(93px + (var(--sw, 1280px) - 960px) * 0.325); }
+.hall[data-device="desktop"] .floatnum--black { left: calc(266px + (var(--sw, 1280px) - 960px) * 0.40625); }
+.hall[data-device="desktop"] .floatnum--orange { left: calc(421px + (var(--sw, 1280px) - 960px) * 0.41875); }
+@container game (min-width: 768px) and (max-width: 1099px) {
+  .hall[data-device="desktop"] .cat--white { left: 4%; }
+  .hall[data-device="desktop"] .cat--black { left: 26%; }
+  .hall[data-device="desktop"] .cat--orange { left: 48%; }
+  .hall[data-device="desktop"] .floatnum--white { left: calc(4% + 64px); }
+  .hall[data-device="desktop"] .floatnum--black { left: calc(26% + 70px); }
+  .hall[data-device="desktop"] .floatnum--orange { left: calc(48% + 64px); }
+  .hall[data-device="desktop"] .right-cluster .boss { left: auto; right: 16px; top: auto; bottom: 56px; width: 142px; height: 160px; }
+  .hall[data-device="desktop"] .right-cluster .boss-hpwrap { left: auto; right: 12px; top: auto; bottom: 232px; width: 200px; }
+  .hall[data-device="desktop"] .handrow { justify-content: safe center; }
+  .hall[data-device="desktop"] .pv--boss { left: auto; right: 216px; bottom: auto; top: 68px; min-width: 0; max-width: 230px; }
+}
+
+/* ============================================================
+   第三轮版面：前庭（备战）≥768 用流式纵向布局，按视口高度分配空间并随屏幕放大
+   ============================================================ */
+@container game (min-width: 768px) {
+  .forecourt { display: flex; flex-direction: column; padding: clamp(14px, 2.4vh, 30px) clamp(20px, 3vw, 44px) 6px; }
+  .forecourt .fc-head { position: relative; left: auto; top: auto; flex: none; width: max-content; max-width: calc(100% - 340px); }
+  .forecourt .fc-title { font-size: clamp(30px, min(6vh, 4.2vw), 48px); }
+  .forecourt .fc-sub { margin-top: clamp(4px, 1vh, 8px); font-size: clamp(13px, 1.8vh, 16px); }
+  .forecourt .fc-lore { margin-top: clamp(4px, 0.9vh, 8px); font-size: clamp(11.5px, 1.5vh, 13.5px); }
+  .forecourt .fc-topright { position: absolute; right: clamp(16px, 2.4vw, 30px); top: clamp(14px, 2.2vh, 24px); flex-direction: row; gap: 8px; }
+  .forecourt .tbtn { width: auto; height: auto; min-height: clamp(40px, 5.4vh, 46px); padding: 0 clamp(12px, 1.5vw, 16px); font-size: clamp(13px, 1.6vh, 15px); }
+  .forecourt .tbtn .icon { width: clamp(16px, 2vh, 19px); height: clamp(16px, 2vh, 19px); }
+  .forecourt .fc-cats { position: relative; left: auto; right: auto; top: auto; bottom: auto; flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; align-items: center; gap: clamp(14px, 2.8vw, 44px); padding: 10px 0 2px; z-index: 2; }
+  .forecourt .fc-cat { width: auto; }
+  .forecourt .fc-cat-art { width: clamp(124px, 15vh, 196px); height: clamp(142px, 17vh, 222px); }
+  .forecourt .fc-cat--orange .fc-cat-art { width: clamp(136px, 16.5vh, 214px); height: clamp(156px, 19vh, 244px); }
+  .forecourt .fc-cat-pad { width: clamp(120px, 17vh, 196px); height: clamp(24px, 3.4vh, 38px); bottom: clamp(46px, 5.6vh, 62px); }
+  .forecourt .fc-cat-role { top: -6px; right: 6px; font-size: clamp(10.5px, 1.3vh, 12px); padding: 2px clamp(7px, 1vh, 10px); }
+  /* 名牌宽随可用宽度封顶：768 宽竖屏平板 3×(24vh) 会超出 6px 被裁，改为 min(24vh, 每只可得分宽) */
+  .forecourt .fc-cat-plate { width: clamp(196px, min(24vh, calc((100vw - 2 * clamp(20px, 3vw, 44px) - 2 * clamp(14px, 2.8vw, 44px) - 8px) / 3)), 272px); padding: clamp(5px, 0.9vh, 8px) 8px clamp(6px, 1vh, 9px); gap: 2px; }
+  .forecourt .fc-cat-plate strong { font-size: clamp(14px, 1.7vh, 17px); }
+  .forecourt .fc-cat-inst { font-size: clamp(10.5px, 1.25vh, 12px); white-space: nowrap; }
+  .forecourt .fc-cat-hp { font-size: clamp(11.5px, 1.4vh, 13px); }
+  .forecourt .fc-cat-hp .icon { width: clamp(12px, 1.5vh, 14px); height: clamp(12px, 1.5vh, 14px); }
+  .forecourt .fc-deck { position: relative; left: auto; right: auto; top: auto; bottom: auto; flex: none; display: flex; flex-direction: column; align-items: center; }
+  .forecourt .fc-deck-title { font-size: clamp(16px, 2.2vh, 20px); }
+  .forecourt .fc-deck-sub { font-size: clamp(11.5px, 1.5vh, 13px); margin-top: 2px; }
+  .forecourt.has-return .fc-deck, .forecourt.has-return .fc-cats { bottom: auto; top: auto; }
+  .forecourt .fc-fan { margin-top: clamp(2px, 0.8vh, 8px); }
+  .forecourt .fc-start { position: relative; left: auto; right: auto; bottom: auto; transform: none; flex: none; align-self: center; width: clamp(280px, 30vw, 330px); margin-top: clamp(6px, 1.2vh, 14px); gap: 6px; }
+  .forecourt .btn-start { height: clamp(54px, 6.8vh, 66px); padding: 0 clamp(28px, 4vw, 42px); font-size: clamp(17px, 2vh, 20px); }
+  .forecourt .btn-start .icon { width: clamp(21px, 2.6vh, 26px); height: clamp(21px, 2.6vh, 26px); }
+  .forecourt .fc-start-hint { font-size: clamp(10.5px, 1.3vh, 12.5px); white-space: nowrap; }
+  .forecourt .fc-return { font-size: clamp(11.5px, 1.45vh, 13px); margin-bottom: 2px; }
+  .forecourt .fc-foot { position: relative; left: auto; right: auto; bottom: auto; flex: none; margin-top: 4px; font-size: clamp(10px, 1.2vh, 11px); }
+}
+
+@container game (min-width: 768px) and (max-width: 1099px) {
+  .forecourt .fc-cats { padding-right: 0; }
+  .forecourt .fc-fan { --fcw: clamp(84px, min(13vh, calc((100vw - 136px) / 7)), 124px); width: calc(100% - 8px); max-width: 1120px; height: calc(var(--fcw) * 1.47 + 34px); display: flex; justify-content: center; align-items: flex-end; gap: clamp(3px, 1vw, 16px); padding: 0; }
+  .forecourt .fc-fan .cardstack { position: relative; left: auto !important; bottom: auto; flex: none; }
+  .forecourt .fc-card { width: var(--fcw); height: calc(var(--fcw) * 1.47); }
+  .forecourt .fc-card .card-cost { left: calc(var(--fcw) * 0.055); top: calc(var(--fcw) * 0.055); width: calc(var(--fcw) * 0.27); height: calc(var(--fcw) * 0.27); font-size: clamp(13px, calc(var(--fcw) * 0.15), 17px); }
+  .forecourt .fc-card .card-type { height: calc(var(--fcw) * 0.225); padding: 0 4px 0 calc(var(--fcw) * 0.34); font-size: clamp(8.8px, calc(var(--fcw) * 0.085), 10.5px); }
+  .forecourt .fc-card .card-type .icon { width: clamp(11px, calc(var(--fcw) * 0.12), 14px); height: clamp(11px, calc(var(--fcw) * 0.12), 14px); }
+  .forecourt .fc-card .card-ill { height: calc(var(--fcw) * 0.44); }
+  .forecourt .fc-card .card-ill .icon { width: calc(var(--fcw) * 0.35); height: calc(var(--fcw) * 0.35); }
+  .forecourt .fc-card .card-name { font-size: clamp(11.5px, calc(var(--fcw) * 0.12), 14px); margin-top: 2px; }
+  .forecourt .fc-card .card-text { font-size: clamp(9.2px, calc(var(--fcw) * 0.09), 11px); line-height: 1.28; padding: 2px 5px 0; }
+  .forecourt .fc-card .card-key { right: 5px; top: calc(var(--fcw) * 0.27); font-size: clamp(11.5px, calc(var(--fcw) * 0.125), 14px); padding: 1px 5px; }
+  .forecourt .fc-card .card-corner { right: 5px; bottom: 4px; font-size: clamp(8.8px, calc(var(--fcw) * 0.082), 10px); }
+  .forecourt .fc-fan .cardstack .card-count { min-width: clamp(22px, calc(var(--fcw) * 0.23), 28px); height: clamp(21px, calc(var(--fcw) * 0.22), 26px); font-size: clamp(10.5px, calc(var(--fcw) * 0.11), 13px); }
+  .forecourt .fc-deck-title, .forecourt .fc-deck-sub { align-self: center; margin-left: 0; }
+}
+
+@container game (min-width: 1100px) {
+  .forecourt .fc-cats { padding-right: clamp(120px, 23vw, 300px); }
+  .forecourt .fc-fan { width: min(1120px, calc(100vw - 44px)); }
+}
+
+/* 平板选牌预览：左上空白角 + 紧凑横排（高度压到约 80–96 逻辑 px，底边高于白猫瞄准条；原 top:68/right:216 会压到橘猫头顶与瞄准标签） */
+.hall[data-device="desktop"][data-stage-mode="tablet"] .pv--boss { left:10px; right:auto; top:6px; bottom:auto; min-width:0; max-width:320px; padding:5px 10px 6px; border-radius:12px; }
+.hall[data-device="desktop"][data-stage-mode="tablet"] .pv--boss .pv-big { font-size:22px; }
+.hall[data-device="desktop"][data-stage-mode="tablet"] .pv--boss .pv-big small { font-size:10px; margin-left:4px; }
+.hall[data-device="desktop"][data-stage-mode="tablet"] .pv--boss .pv-elem { font-size:10px; margin-left:5px; padding:0 5px; }
+.hall[data-device="desktop"][data-stage-mode="tablet"] .pv--boss .pv-row { margin-top:2px; font-size:11px; white-space:normal; }
+.hall[data-device="desktop"][data-stage-mode="tablet"] .pv--boss .pv-after { margin-top:1px; font-size:11px; }
+.hall[data-device="desktop"][data-stage-mode="tablet"] .pv--boss .pv-hint { display:none; }
+.hall[data-device="desktop"][data-stage-mode="tablet"] .pv--boss .pv-tags { margin-top:2px; }
+.hall[data-device="desktop"][data-stage-mode="tablet"] .turn-banner { left: calc(50% - 90px); max-width: min(560px, calc(100% - 380px)); font-size: 12.5px; }
+.hall[data-device="desktop"][data-stage-mode="tablet"] .caption { left: calc(50% - 90px); top: 74px; max-width: min(620px, calc(100% - 380px)); }
+.hall[data-device="desktop"][data-stage-mode="tablet"] .action-ctx { font-size: 12px; }
+
+/* ============================================================
+   竖屏平板/高窗口（逻辑高 > 720）：JS 把多出的余量算成 --stage-dy，
+   角色整组（三猫/鼠王/状态/飘字；desktop 模式下含右簇意图/鼠王/状态）随之下移居中；
+   16:9 与常见 16:10 视口（≤720 逻辑高）为 0px。
+   ============================================================ */
+.hall[data-device="desktop"][data-stage-mode="desktop"] .right-cluster { bottom: calc(64px + var(--stage-dy, 0px)); }
+.hall[data-device="desktop"] .cat--white { bottom: calc(54px + var(--stage-dy, 0px)); }
+.hall[data-device="desktop"] .cat--black { bottom: calc(78px + var(--stage-dy, 0px)); }
+.hall[data-device="desktop"] .cat--orange { bottom: calc(58px + var(--stage-dy, 0px)); }
+.hall[data-device="desktop"][data-stage-mode="tablet"] .right-cluster .boss { bottom: calc(56px + var(--stage-dy, 0px)); }
+.hall[data-device="desktop"][data-stage-mode="tablet"] .right-cluster .boss-status { bottom: calc(224px + var(--stage-dy, 0px)); }
+.hall[data-device="desktop"][data-stage-mode="tablet"] .floatnum--boss { bottom: calc(186px + var(--stage-dy, 0px)); }
+.hall[data-device="desktop"] .floatnum--boss { bottom: calc(186px + var(--stage-dy, 0px)); }
+.hall[data-device="desktop"] .floatnum--white { bottom: calc(180px + var(--stage-dy, 0px)); }
+.hall[data-device="desktop"] .floatnum--black { bottom: calc(196px + var(--stage-dy, 0px)); }
+.hall[data-device="desktop"] .floatnum--orange { bottom: calc(180px + var(--stage-dy, 0px)); }
+
+/* 窄横或矮横：与战斗、结算、弹层使用相同尺寸条件。 */
+@container game (orientation: landscape) and ((width < 900px) or (height <= 600px)) {
+  /* 左侧出发，右侧检视七种牌。高度不够则滚动，而不是截掉开始或末张牌。 */
+  .forecourt { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); grid-template-rows:auto minmax(min-content,1fr) auto auto; column-gap:clamp(8px,2cqw,24px); row-gap:6px; padding:8px clamp(10px,2cqw,24px) 6px; overflow:hidden auto; }
+  .forecourt .fc-bg { position:absolute; inset:0; }
+  .forecourt .fc-head { position:relative; left:auto; top:auto; right:auto; grid-column:1; grid-row:1; width:auto; max-width:none; z-index:3; align-self:start; }
+  .forecourt .fc-kicker { margin-bottom:2px; font-size:9px; padding:1px 7px; border-radius:999px; }
+  .forecourt .fc-title { font-size:clamp(19px,3.8cqw,38px); line-height:1.12; letter-spacing:.1px; }
+  .forecourt .fc-sub { margin-top:3px; font-size:12px; }
+  .forecourt .fc-lore { display:none; }
+  .forecourt .fc-topright { position:relative; inset:auto; grid-area:1 / 2; align-self:start; justify-self:end; flex-wrap:wrap; justify-content:flex-end; gap:6px; z-index:6; }
+  .forecourt .tbtn { width:auto; height:auto; min-height:38px; padding:0 9px; font-size:11px; gap:4px; border-radius:9px; }
+  .forecourt .tbtn .icon { width:15px; height:15px; }
+  .forecourt .fc-cats,.forecourt.has-return .fc-cats { position:relative; inset:auto; grid-area:2 / 1; min-height:min-content; justify-content:center; align-items:center; gap:3px; padding:4px 0; z-index:2; }
+  .forecourt .fc-cat { width:calc((100% - 6px) / 3); min-width:0; max-width:145px; }
+  .forecourt .fc-cat-role { top:0; right:2px; font-size:9px; padding:1px 5px; }
+  .forecourt .fc-cat-pad { width:74%; height:18px; bottom:48px; }
+  .forecourt .fc-cat-art { width:min(100%,clamp(60px,19cqh,116px)); height:clamp(70px,21cqh,130px); }
+  .forecourt .fc-cat--orange .fc-cat-art { width:min(100%,clamp(66px,21cqh,128px)); height:clamp(76px,23cqh,145px); }
+  .forecourt .fc-cat-plate { width:100%; padding:4px 2px; border-radius:9px; gap:1px; }
+  .forecourt .fc-cat-plate strong { font-size:12px; line-height:1.2; }
+  .forecourt .fc-cat-inst { font-size:9px; line-height:1.2; white-space:normal; text-align:center; }
+  .forecourt .fc-cat-hp { font-size:10px; gap:2px; }
+  .forecourt .fc-cat-hp .icon { width:11px; height:11px; }
+  .forecourt .fc-deck,.forecourt.has-return .fc-deck { position:relative; inset:auto; grid-area:2 / 2 / span 2; display:flex; flex-direction:column; min-width:0; align-items:center; justify-content:center; padding:4px 0; z-index:3; }
+  .forecourt .fc-deck-title { font-size:15px; line-height:1.2; }
+  .forecourt .fc-deck-sub { font-size:11px; margin-top:2px; text-align:center; }
+  .forecourt .fc-fan { --fc-size:clamp(69px,calc((94cqw - 70px) / 8),113px); --fc-height:clamp(111px,32cqh,161px); position:relative; width:min(100%,520px); height:auto; margin-top:10px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px 5px; justify-items:center; align-items:end; padding:0; }
+  .forecourt .fc-fan .cardstack { position:relative; left:auto !important; bottom:auto; width:min(100%,var(--fc-size)); }
+  .forecourt .fc-card,.forecourt .fc-fan .card.back { width:100%; height:var(--fc-height); }
+  .forecourt .fc-card { transform:none !important; }
+  .forecourt .fc-card:focus-visible { outline-offset:-3px; }
+  .forecourt .fc-card .card-cost { width:21px; height:21px; font-size:12px; left:3px; top:3px; border-width:1px; }
+  .forecourt .fc-card .card-type { height:19px; padding:0 2px 0 25px; font-size:8px; gap:1px; }
+  .forecourt .fc-card .card-type .icon { width:9px; height:9px; }
+  .forecourt .fc-card .card-ill { margin:1px 4px 0; } .forecourt .fc-card .card-ill .icon { width:32px; height:32px; }
+  .forecourt .fc-card .card-name { font-size:11px; margin-top:1px; line-height:1.15; }
+  .forecourt .fc-card .card-text { font-size:9px; line-height:1.18; padding:1px 3px 0; }
+  .forecourt .fc-fan .cardstack .card-count { min-width:19px; height:17px; padding:0 4px; font-size:9px; right:-2px; top:-4px; }
+  .forecourt .fc-fan .card.back { transform:translate(2px,-2px) rotate(2deg); }
+  .forecourt .fc-start { position:relative; inset:auto; transform:none; grid-area:3 / 1; display:flex; flex-direction:column; align-items:center; gap:4px; width:100%; margin:0; }
+  .forecourt .fc-return { font-size:10px; margin:0; padding:2px 8px; white-space:normal; text-align:center; }
+  .forecourt .btn-start { height:44px; padding:0 12px; font-size:clamp(12px,2cqw,16px); border-radius:12px; gap:6px; }
+  .forecourt .btn-start .icon { width:16px; height:16px; }
+  .forecourt .fc-start-hint { font-size:10px; line-height:1.25; max-width:280px; text-align:center; white-space:normal; }
+  .forecourt .fc-foot { position:relative; inset:auto; grid-area:4 / 1 / span 1 / span 2; font-size:9px; overflow-wrap:anywhere; }
+
+  /* 入场转场 */
+  .transition .trans-a { font-size:24px; letter-spacing:4px; }
+  .trans-cats { left:6%; bottom:18%; gap:8px; }
+  .tcat { width:70px; height:80px; } .tcat--orange { width:78px; height:88px; } .tcat--black { width:66px; height:76px; } .tcat--white { width:62px; height:70px; }
+  .trans-boss { right:7%; bottom:16%; width:104px; height:118px; }
+  .trans-skip { right:10px; bottom:8px; font-size:11px; padding:5px 10px; }
+
+  /* 结算：横屏居中成绩牌，不遮满全屏 */
+  .resultwrap { align-items:center; padding:4px 8px; }
+  .resultwrap .result-card { width:min(760px, 100%); max-height:calc(100% - 8px); overflow-y:auto; border-radius:18px; border-bottom:1.5px solid rgba(255,210,122,.46); padding:8px 16px 8px; }
+  .resultwrap .r-ribbon b { font-size:9px; letter-spacing:2px; }
+  .resultwrap .r-top { margin-top:3px; gap:8px; }
+  .resultwrap .r-badge { width:36px; height:36px; border-radius:11px; } .resultwrap .r-badge .icon { width:21px; height:21px; }
+  .resultwrap .r-top h2 { font-size:24px; letter-spacing:2px; }
+  .resultwrap .r-eyebrow { font-size:8.5px; }
+  .resultwrap .r-sub { font-size:10.5px; margin-top:1px; }
+  .resultwrap .r-seal { width:32px; height:32px; font-size:16px; border-radius:9px; }
+  .resultwrap .r-mid { gap:5px; margin-top:5px; }
+  .resultwrap .r-box { padding:4px 7px; border-radius:9px; }
+  .resultwrap .r-k { font-size:8.5px; }
+  .resultwrap .r-v { font-size:16px; }
+  .resultwrap .r-label { margin-top:4px; font-size:8.5px; }
+  .resultwrap .r-cats { gap:5px; margin-top:2px; }
+  .resultwrap .r-cat { padding:3px 5px; border-radius:9px; gap:4px; }
+  .resultwrap .r-cat > .icon { width:19px; height:22px; }
+  .resultwrap .r-cat-name { font-size:9.5px; } .resultwrap .r-cat-hp { font-size:9px; }
+  .resultwrap .r-stats { font-size:9.5px; padding:4px 7px; margin-top:4px; }
+  .resultwrap .r-tags { margin-top:4px; gap:3px; } .resultwrap .r-tag { font-size:8.5px; padding:1px 6px; }
+  .resultwrap .r-quote { font-size:10.5px; line-height:1.35; margin-top:4px; padding:4px 8px; }
+  .resultwrap .r-foot { gap:6px; margin-top:5px; }
+  .resultwrap .r-foot .btn { height:36px; min-height:36px; font-size:12px; border-radius:11px; }
+  .resultwrap .r-small { font-size:8.5px; margin-top:3px; }
+  .result-stage-cats { left:4%; bottom:8%; gap:8px; }
+  .result-stage-cat { width:64px; height:72px; }
+  .result-stage-boss { right:5%; bottom:8%; width:100px; height:112px; }
+  .result-scene .resultwrap { background:radial-gradient(75% 80% at 50% 45%, rgba(6,20,23,.62), rgba(4,14,16,.86)); }
+
+  /* 矮横面板不截断内容，只让正文滚动。 */
+  .overlay { align-items:center; padding:6px 10px; }
+  .overlay .panel { max-height:100%; border-radius:16px; }
+  .overlay .w-log { height:100%; }
+  .overlay .phead { padding:4px 10px; }
+  .overlay .pbody { padding:8px 12px 10px; }
+  .panel.w-rules .pbody { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:12px; align-items:start; }
+  .overlay[data-overlay="rules"] .rfig { height:clamp(120px,54cqh,275px); }
+  .overlay[data-overlay="rules"] .rules-h { margin:0 0 4px; font-size:17px; }
+  .overlay .rules-lead { font-size:12px; line-height:1.5; }
+  .overlay .rules-txt-inner ul { margin-top:5px; font-size:12px; line-height:1.5; padding-left:16px; }
+  .overlay .rules-foot { margin-top:6px; padding-top:4px; }
+  .overlay .rules-foot .btn { height:38px; padding:0 10px; font-size:12px; }
+  .overlay .pilecols { flex-direction:row; gap:12px; }
+  .overlay .pilecol { flex:1; min-width:0; }
+  .overlay .insp { flex-direction:row; gap:10px; }
+  .overlay .insp .bigart { width:72px; height:82px; flex:none; }
+  .overlay .insp .more { font-size:11px; line-height:1.42; }
+  .overlay .w-set .pbody, .overlay--mobile .w-exit .pbody, .overlay--mobile .w-briefing .pbody { padding-top:6px; }
+  .overlay .setrow { padding:5px 0; }
+  .overlay .briefp .brief-lede { font-size:12px; }
+  .overlay .brief-list { font-size:11px; line-height:1.42; gap:3px; margin-top:5px; }
+  .overlay .log-group { margin-top:6px; }
+}
+
+@container game (orientation: landscape) and (height <= 450px) {
+  .forecourt .fc-kicker { display:none; }
+  .forecourt .fc-fan { --fc-height:clamp(105px,29cqh,128px); }
+}
+
